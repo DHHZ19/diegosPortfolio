@@ -10,16 +10,10 @@ interface Props {
   post: CollectionEntry<"blog">;
   featured?: boolean;
   related?: boolean;
-  topic?: string;
 }
 
-const {
-  post,
-  featured = false,
-  related = false,
-  topic = post.data.topics[0],
-} = Astro.props;
-const { title, description, heroImage } = post.data;
+const { post, featured = false, related = false } = Astro.props;
+const { title, description, heroImage, topic } = post.data;
 const cover = coverFor(heroImage);
 const Heading = related ? "h3" : "h2";
 const sizes = featured

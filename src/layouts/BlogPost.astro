@@ -15,28 +15,22 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, updatedDate, heroImage, topics } = post.data;
+const { title, description, updatedDate, heroImage, topic, tags } = post.data;
 const hero = coverFor(heroImage);
 const pageTitle = `${title.trim()} | ${SITE_TITLE} | ${SITE_ROLE}`;
 
-// Prefer the most shared topics, then the main subject, then newer posts.
+// Prefer the same topic, then shared tags, then newer posts.
 const relatedPosts = (await getCollection("blog"))
   .filter((candidate) => candidate.id !== post.id)
   .map((candidate) => {
-    const shared = topics.filter((topic) =>
-      candidate.data.topics.includes(topic),
-    );
-    return {
-      candidate,
-      topic: shared[0],
-      score:
-        shared.length * 2 +
-        Number(shared.length > 0 && shared[0] === topics[0]),
-    };
+    const sameTopic = Boolean(topic && candidate.data.topic === topic);
+    const sharedTags = tags.filter((tag) => candidate.data.tags.includes(tag));
+    return { candidate, sameTopic, sharedTags: sharedTags.length };
   })
   .sort(
     (a, b) =>
-      b.score - a.score ||
+      Number(b.sameTopic) - Number(a.sameTopic) ||
+      b.sharedTags - a.sharedTags ||
       b.candidate.data.pubDate.valueOf() - a.candidate.data.pubDate.valueOf(),
   )
   .slice(0, 2);
@@ -89,19 +83,13 @@ const relatedPosts = (await getCollection("blog"))
       <div class="prose mt-8 max-w-none text-[1.0625rem]/8 sm:text-lg/8 prose-headings:tracking-tight prose-headings:text-balance prose-a:text-(--link) prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl prose-pre:text-sm">
         <slot />
       </div>
-      {topics.length > 0 && (
-        <ul aria-label="Browse by topic" class="mt-10 flex flex-wrap gap-2">
-          {topics.map((topic) => (
-            <li>
-              <a
-                href={`/blog/?topic=${encodeURIComponent(topic)}`}
-                class="inline-block rounded-full bg-(--tint) px-3 py-2 text-sm font-medium text-(--link) hover:underline"
-              >
-                {topic}
-              </a>
-            </li>
-          ))}
-        </ul>
+      {topic && (
+        <a
+          href={`/blog/?topic=${encodeURIComponent(topic)}`}
+          class="mt-10 inline-block rounded-full bg-(--tint) px-3 py-2 text-sm font-medium text-(--link) hover:underline"
+        >
+          {topic}
+        </a>
       )}
     </article>
 
@@ -119,9 +107,9 @@ const relatedPosts = (await getCollection("blog"))
           </a>
         </div>
         <ul class="mt-6 grid gap-6 sm:grid-cols-2">
-          {relatedPosts.map(({ candidate, topic }) => (
+          {relatedPosts.map(({ candidate }) => (
             <li>
-              <PostCard post={candidate} topic={topic} related />
+              <PostCard post={candidate} related />
             </li>
           ))}
         </ul>

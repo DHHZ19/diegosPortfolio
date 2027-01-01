@@ -3,7 +3,8 @@ title: "ChatGPT CLI with Node.js"
 description: "Build a command-line chat tool with the OpenAI API in about 50 lines of JavaScript."
 pubDate: "12 14 2023"
 heroImage: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/95YRwf6CNw8/upload/1f679a5cce18eb8af26bb6993ace837b.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp
-topics: ["Command line", "JavaScript", "APIs"]
+topic: "Command line"
+tags: ["JavaScript", "APIs"]
 ---
 
 Dependencies:

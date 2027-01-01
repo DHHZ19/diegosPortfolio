@@ -7,7 +7,7 @@ import IndexLayout from "../../layouts/IndexLayout.astro";
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const topics = [...new Set(posts.flatMap((post) => post.data.topics))].sort();
+const topics = [...new Set(posts.map((post) => post.data.topic).filter(Boolean))].sort();
 const description =
   "Tutorials on AI, web and backend development, plus data structures & algorithms explained, in chronological order.";
 ---
@@ -74,7 +74,7 @@ const description =
     >
       {posts.map((post, index) => (
         <li
-          data-topics={JSON.stringify(post.data.topics)}
+          data-topic={post.data.topic ?? ""}
           class:list={[index === 0 && "col-span-full sm:mb-3"]}
         >
           <PostCard post={post} featured={index === 0} />
@@ -87,19 +87,14 @@ const description =
 <script>
   const filter = document.querySelector<HTMLSelectElement>("#topic-filter")!;
   const count = document.querySelector("#post-count")!;
-  const posts = [
-    ...document.querySelectorAll<HTMLElement>("[data-topics]"),
-  ].map((element) => ({
-    element,
-    topics: JSON.parse(element.dataset.topics!) as string[],
-  }));
+  const posts = document.querySelectorAll<HTMLElement>("[data-topic]");
 
   function filterPosts() {
     const topic = filter.value;
     let matches = 0;
-    for (const { element, topics } of posts) {
-      element.hidden = Boolean(topic) && !topics.includes(topic);
-      if (!element.hidden) matches++;
+    for (const post of posts) {
+      post.hidden = Boolean(topic) && post.dataset.topic !== topic;
+      if (!post.hidden) matches++;
     }
     count.textContent = `${matches} ${matches === 1 ? "post" : "posts"}`;
   }

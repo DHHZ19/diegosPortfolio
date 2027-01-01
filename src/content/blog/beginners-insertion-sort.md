@@ -3,7 +3,8 @@ title: "Insertion sort for beginners"
 description: "Trace a JavaScript array one element at a time to see how insertion sort works."
 pubDate: "9 16 2022"
 heroImage: https://www.diegohdev.com/insertion-sort.png
-topics: ["Data structures & algorithms", "JavaScript"]
+topic: "Data structures & algorithms"
+tags: ["JavaScript"]
 ---
 
 ## How to solve Insertion Sort for beginners in JS

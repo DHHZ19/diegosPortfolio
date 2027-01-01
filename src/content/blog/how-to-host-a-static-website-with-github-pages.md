@@ -3,7 +3,8 @@ title: "How to host a static site on GitHub Pages"
 description: "Publish a site using a dedicated repository or a branch in an existing project."
 pubDate: "6 16 2023"
 heroImage: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/wX2L8L-fGeA/upload/855406e38d6c04acbc88ffb32eda12de.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp
-topics: ["Web development", "Developer tools"]
+topic: "Web development"
+tags: ["Developer tools"]
 ---
 
 There are two ways to host a website on github one way is to give a special name for your github repository another way is to create a branch in your github repo named `gh-pages`.
