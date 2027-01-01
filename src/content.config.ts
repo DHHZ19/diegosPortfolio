@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -31,12 +31,17 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.string(),
+    summary: z.string().optional(),
     problem: z.string(),
     whatIBuilt: z.string(),
-    stack: z.string(),
+    stack: z.string().optional(),
     status: z.string().optional(),
     order: z.number().int().default(0),
     cover: z.discriminatedUnion("kind", [
+      z.object({
+        kind: z.literal("article"),
+        post: reference("blog"),
+      }),
       z.object({
         kind: z.literal("gateway"),
         line: z.string(),

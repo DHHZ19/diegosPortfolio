@@ -5,6 +5,8 @@ import avatar from "../assets/profilepic.png";
 import Arrow from "../components/Arrow.astro";
 import Landscape from "../components/Landscape.astro";
 import PostMeta from "../components/PostMeta.astro";
+import ProjectPreview from "../components/ProjectPreview.astro";
+import { getProjects } from "../lib/projects";
 import SocialLinks from "../components/SocialLinks.astro";
 import { SITE_ROLE, SITE_TITLE } from "../consts";
 import { coverFor } from "../lib/covers";
@@ -13,6 +15,8 @@ import IndexLayout from "../layouts/IndexLayout.astro";
 const recentPosts = (await getCollection("blog"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const projects = (await getProjects()).slice(0, 3);
 
 const experience = [
   { company: "U.S. Bank", role: "Full Stack Developer" },
@@ -133,5 +137,24 @@ const experience = [
         </ul>
       </section>
     </div>
+
+    {projects.length > 0 && (
+      <section
+        class="mt-10 border-t border-(--line) pt-9 lg:mt-12 lg:pt-12"
+        aria-labelledby="projects"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="projects" class="section-title">Projects</h2>
+          <a href="/projects/" class="accent-link text-sm">
+            All projects <Arrow />
+          </a>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          {projects.map((project) => (
+            <li><ProjectPreview project={project} /></li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </IndexLayout>

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getProjects } from "../lib/projects";
 import ProjectCard from "../components/ProjectCard.astro";
 import { SITE_ROLE, SITE_TITLE } from "../consts";
 import MySiteLayout from "../layouts/IndexLayout.astro";
@@ -7,10 +7,7 @@ import MySiteLayout from "../layouts/IndexLayout.astro";
 const description =
   "What I’m building, the problems I’m working on, and the tools I use.";
 
-const projects = (await getCollection("projects")).sort(
-  (a, b) =>
-    a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
-);
+const projects = await getProjects();
 ---
 
 <MySiteLayout
@@ -27,7 +24,7 @@ const projects = (await getCollection("projects")).sort(
     <p class="page-intro">{description}</p>
   </header>
   <section class="page-shell" aria-label="Case studies">
-    <ul class="flex flex-col gap-20">
+    <ul class="flex flex-col gap-8">
       {projects.map((project, index) => (
         <li>
           <ProjectCard project={project} index={index} />

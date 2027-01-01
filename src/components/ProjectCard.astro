@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
+import { coverFor } from "../lib/covers";
 import { projectImage } from "../lib/project-images";
 import DemoHero from "./DemoHero.astro";
 import GatewayCover from "./GatewayCover.astro";
@@ -16,8 +17,21 @@ const { title, category, problem, whatIBuilt, stack, status, cover, links } =
   project.data;
 const demo = project.data.demoVideo;
 const demoReady = Boolean(demo && demoMedia(demo.src));
-const headingId = project.id;
-const image = cover.kind === "image" ? projectImage(cover.src) : undefined;
+const headingId = `${project.id}-title`;
+const article = cover.kind === "article" ? await getEntry(cover.post) : undefined;
+const image =
+  cover.kind === "image"
+    ? projectImage(cover.src)
+    : coverFor(article?.data.heroImage);
+const hasMedia = demoReady || cover.kind === "gateway" || Boolean(image);
+const actions = [...links];
+if (article) {
+  actions.unshift({
+    href: `/blog/${article.id}/`,
+    label: "Read tutorial",
+    style: "solid",
+  });
+}
 
 if (cover.kind === "image" && !image) {
   throw new Error(
@@ -33,8 +47,10 @@ const linkClass = {
 ---
 
 <article
+  id={project.id}
   class:list={[
-    "surface grid min-w-0 items-center gap-6 p-4 sm:p-7 md:grid-cols-2 md:gap-10",
+    "surface grid min-w-0 scroll-mt-8 items-center gap-6 p-4 sm:p-7 md:gap-10",
+    hasMedia && "md:grid-cols-2",
     index % 2 === 1 && "md:[&>*:first-child]:order-2",
   ]}
   aria-labelledby={headingId}
@@ -57,7 +73,7 @@ const linkClass = {
     image && (
       <Image
         src={image}
-        alt={cover.alt}
+        alt={cover.kind === "image" ? cover.alt : ""}
         width={1280}
         height={720}
         class="aspect-video w-full min-w-0 rounded-2xl object-cover object-top ring-1 ring-black/5 dark:ring-white/10"
@@ -80,17 +96,19 @@ const linkClass = {
         <dd class="mt-1 text-(--muted)">{problem}</dd>
       </div>
       <div>
-        <dt class="text-sm font-semibold">What I built</dt>
+        <dt class="text-sm font-semibold">Approach</dt>
         <dd class="mt-1 text-(--muted)">{whatIBuilt}</dd>
       </div>
-      <div>
-        <dt class="text-sm font-semibold">Stack</dt>
-        <dd class="mt-1 text-(--muted)">{stack}</dd>
-      </div>
+      {stack && (
+        <div>
+          <dt class="text-sm font-semibold">Stack</dt>
+          <dd class="mt-1 text-(--muted)">{stack}</dd>
+        </div>
+      )}
     </dl>
-    {links.length > 0 && (
+    {actions.length > 0 && (
       <div class="mt-6 flex flex-wrap gap-3">
-        {links.map((link) => {
+        {actions.map((link) => {
           const external = /^https?:\/\//.test(link.href);
           return (
             <a
