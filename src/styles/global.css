@@ -74,7 +74,7 @@
   }
 
   .intro-link {
-    @apply font-medium text-(--link) underline decoration-current/60 underline-offset-4 hover:decoration-current;
+    @apply font-semibold text-(--ink) underline decoration-[#9333ea] decoration-2 underline-offset-2 hover:decoration-current dark:text-white;
   }
 
   .icon-button {
