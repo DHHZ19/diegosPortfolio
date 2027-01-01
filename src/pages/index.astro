@@ -73,7 +73,7 @@ const experience = [
         <h2 id="experience" class="section-title">Experience</h2>
         <ol class="mt-6">
           {experience.map(({ company, role }, index) => (
-            <li class="relative flex items-start justify-between gap-2 pb-6 pl-6 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:left-1 not-last:before:h-full not-last:before:border-l not-last:before:border-(--line)">
+            <li class="relative pb-6 pl-6 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:left-1 not-last:before:h-full not-last:before:border-l not-last:before:border-(--line)">
               <span
                 aria-hidden="true"
                 class:list={[
@@ -81,15 +81,8 @@ const experience = [
                   index === 0 ? "bg-(--accent)" : "bg-(--muted)/45",
                 ]}
               />
-              <div>
-                <h3 class="font-semibold tracking-tight">{company}</h3>
-                <p class="text-sm text-(--muted)">{role}</p>
-              </div>
-              {index === 0 && (
-                <span class="rounded-full bg-(--tint) px-2.5 py-1 text-xs font-medium text-(--accent)">
-                  Current
-                </span>
-              )}
+              <h3 class="font-semibold tracking-tight">{company}</h3>
+              <p class="text-sm text-(--muted)">{role}</p>
             </li>
           ))}
         </ol>

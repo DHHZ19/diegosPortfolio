@@ -9,15 +9,15 @@
 
 @layer base {
   :root {
-    --paper: #fbfbfc;
+    --paper: #fff;
     --ink: #1c1b24;
     --muted: #605f6c;
     --line: #e5e4ea;
-    --panel: #fff;
-    --accent: #6941c6;
-    --link: var(--accent);
+    --panel: var(--paper);
     --underline: #9333ea;
-    --tint: #f0ebfc;
+    --accent: var(--underline);
+    --link: var(--accent);
+    --tint: color-mix(in srgb, var(--accent) 8%, var(--paper));
   }
 
   :root.dark {
@@ -28,7 +28,7 @@
     --line: #303037;
     --panel: #17171c;
     --accent: #c2a8ff;
-    --tint: #34294d;
+    --tint: color-mix(in srgb, var(--accent) 18%, var(--paper));
   }
 
   body {
