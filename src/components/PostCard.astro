@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import insertionSortCover from "../assets/blog/insertion-sort.png";
+import { coverFor } from "../lib/covers";
+import Arrow from "./Arrow.astro";
+import PostMeta from "./PostMeta.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  featured?: boolean;
+  related?: boolean;
+}
+
+const { post, featured = false, related = false } = Astro.props;
+const { title, description, heroImage, topic } = post.data;
+const cover = coverFor(heroImage);
+const Heading = related ? "h3" : "h2";
+const sizes = featured
+  ? "(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
+  : `(min-width: 1024px) ${related ? 400 : 304}px, (min-width: 640px) 50vw, 100vw`;
+---
+
+<article class="surface h-full transition-colors hover:border-(--accent)">
+  <a
+    href={`/blog/${post.id}/`}
+    class:list={[
+      "group flex h-full flex-col overflow-hidden rounded-2xl",
+      featured && cover && "md:grid md:grid-cols-2",
+    ]}
+  >
+    {cover && (
+      <div
+        class:list={[
+          "relative aspect-video overflow-hidden",
+          featured && "md:aspect-auto md:h-full md:min-h-72",
+        ]}
+      >
+        <Image
+          src={cover}
+          alt=""
+          width={960}
+          widths={[320, 480, 640, 960]}
+          sizes={sizes}
+          quality={cover === insertionSortCover ? 95 : undefined}
+          class="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+          loading={featured ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </div>
+    )}
+    <div
+      class:list={[
+        "flex flex-1 flex-col items-start p-5",
+        featured && "justify-center sm:p-8 lg:p-10",
+      ]}
+    >
+      {topic && (
+        <span class="mb-3 text-sm font-medium text-(--accent)">{topic}</span>
+      )}
+      <Heading
+        class:list={[
+          "text-xl/tight font-semibold tracking-tight text-balance transition-colors group-hover:text-(--link)",
+          featured && "text-2xl sm:text-3xl",
+        ]}
+      >
+        {title.trim()}
+      </Heading>
+      <p
+        class:list={[
+          "mt-2 text-[0.9375rem]/6 text-pretty text-(--muted)",
+          featured && "sm:text-base/relaxed",
+        ]}
+      >
+        {description}
+      </p>
+      <div
+        class:list={[
+          "flex w-full items-center justify-between gap-2 pt-5",
+          !featured && "mt-auto",
+        ]}
+      >
+        <PostMeta post={post} />
+        <span
+          aria-hidden="true"
+          class="flex items-center gap-1.5 text-sm font-semibold text-(--link)"
+        >
+          {featured && <span class="hidden lg:inline">Read post</span>}
+          <Arrow />
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

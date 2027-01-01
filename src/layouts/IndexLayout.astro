@@ -7,24 +7,31 @@ import { SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from "../consts";
 interface Props {
   title?: string;
   description?: string;
+  type?: "website" | "article";
 }
 
 const {
   title = `${SITE_TITLE} | ${SITE_ROLE}`,
   description = SITE_DESCRIPTION,
+  type,
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} type={type} />
+    <slot name="head" />
   </head>
-  <body
-    class="flex min-h-screen w-full flex-col bg-[#f5f5f5] text-base dark:bg-[color:var(--darkmode-color)] dark:text-white"
-  >
+  <body class="flex min-h-screen flex-col">
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-(--panel) focus:p-4"
+      href="#main"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main class="flex w-full flex-1 flex-col">
+    <main id="main" class="flex w-full flex-1 flex-col">
       <slot />
     </main>
     <Footer />

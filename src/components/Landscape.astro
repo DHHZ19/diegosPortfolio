@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+import lake from "../assets/moonlit-lake.png";
+---
+
+<Image
+  src={lake}
+  alt="Diego and his dog camping beside a moonlit mountain lake"
+  widths={[288, 432, 640, 864, 1296]}
+  sizes="(min-width: 1024px) 426px, (min-width: 768px) calc((100vw - 88px) / 2.2), (min-width: 640px) 192px, 144px"
+  quality={88}
+  loading="eager"
+  class="h-auto w-full"
+/>

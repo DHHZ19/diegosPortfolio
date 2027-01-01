@@ -16,8 +16,9 @@ const { title, category, problem, whatIBuilt, stack, status, cover, links } =
   project.data;
 const demo = project.data.demoVideo;
 const demoReady = Boolean(demo && demoMedia(demo.src));
-const headingId = project.id;
+const headingId = `${project.id}-title`;
 const image = cover.kind === "image" ? projectImage(cover.src) : undefined;
+const hasMedia = demoReady || cover.kind === "gateway" || Boolean(image);
 
 if (cover.kind === "image" && !image) {
   throw new Error(
@@ -26,116 +27,94 @@ if (cover.kind === "image" && !image) {
 }
 
 const linkClass = {
-  solid:
-    "inline-flex min-h-11 items-center gap-1 rounded-full px-5 py-2 font-semibold transition bg-zinc-900 text-white hover:bg-lime-700 dark:bg-zinc-100 dark:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600",
+  solid: "bg-(--ink) text-(--paper) hover:bg-(--link)",
   outline:
-    "inline-flex min-h-11 items-center gap-1 rounded-full px-5 py-2 font-semibold transition border border-zinc-900 text-zinc-900 hover:border-lime-700 hover:text-lime-700 dark:border-zinc-200 dark:text-zinc-100 dark:hover:border-lime-500 dark:hover:text-lime-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600",
+    "border border-(--line) hover:border-(--link) hover:text-(--link)",
 };
 ---
 
 <article
+  id={project.id}
   class:list={[
-    "grid min-w-0 items-center gap-6 md:grid-cols-2 md:gap-12",
+    "surface grid min-w-0 scroll-mt-8 items-center gap-6 p-4 sm:p-7 md:gap-10",
+    hasMedia && "md:grid-cols-2",
     index % 2 === 1 && "md:[&>*:first-child]:order-2",
   ]}
   aria-labelledby={headingId}
 >
-  {
-    demo && demoReady ? (
-      <DemoHero
-        src={demo.src}
-        poster={demo.poster}
-        title={demo.title ?? title}
-        captions={demo.captions}
+  {demo && demoReady ? (
+    <DemoHero
+      src={demo.src}
+      poster={demo.poster}
+      title={demo.title ?? title}
+      captions={demo.captions}
+    />
+  ) : cover.kind === "gateway" ? (
+    <GatewayCover
+      line={cover.line}
+      caption={cover.caption}
+      badge={cover.badge}
+      label={`Illustration for ${title}`}
+    />
+  ) : (
+    image && (
+      <Image
+        src={image}
+        alt={cover.alt}
+        width={1280}
+        height={720}
+        class="aspect-video w-full min-w-0 rounded-2xl object-cover object-top ring-1 ring-(--line)"
+        loading={index === 0 ? "eager" : "lazy"}
+        decoding="async"
       />
-    ) : cover.kind === "gateway" ? (
-      <GatewayCover
-        line={cover.line}
-        caption={cover.caption}
-        badge={cover.badge}
-        label={`Illustration for ${title}`}
-      />
-    ) : (
-      image && (
-        <Image
-          src={image}
-          alt={cover.alt}
-          width={1280}
-          height={720}
-          class="aspect-video w-full min-w-0 rounded-2xl object-cover object-top ring-1 ring-black/5 dark:ring-white/10"
-          loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
-        />
-      )
     )
-  }
-  <div class="min-w-0 text-center md:text-left">
-    <p
-      class="text-sm font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-    >
-      {category}
-    </p>
+  )}
+  <div class="min-w-0 px-1 pb-2 md:p-0">
+    <p class="text-sm font-medium text-(--accent)">{category}</p>
     <h2
       id={headingId}
-      class="mt-1 text-balance text-[1.75rem] font-bold leading-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl"
+      class="mt-2 text-2xl/tight font-semibold tracking-tight text-balance sm:text-3xl"
     >
       {title}
     </h2>
-    <dl class="mx-auto mt-5 max-w-md space-y-4 text-left md:mx-0">
-      <div class="border-l-4 border-lime-700 pl-4 dark:border-lime-500">
-        <dt
-          class="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-        >
-          Problem
-        </dt>
-        <dd class="mt-1 text-lg text-zinc-800 dark:text-zinc-200">
-          {problem}
-        </dd>
+    <dl class="mt-5 space-y-4">
+      <div>
+        <dt class="text-sm font-semibold">Problem</dt>
+        <dd class="mt-1 text-(--muted)">{problem}</dd>
       </div>
-      <div class="border-l-4 border-stone-300 pl-4 dark:border-zinc-700">
-        <dt
-          class="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-        >
-          What I built
-        </dt>
-        <dd class="mt-1 text-lg text-zinc-800 dark:text-zinc-200">
-          {whatIBuilt}
-        </dd>
+      <div>
+        <dt class="text-sm font-semibold">Approach</dt>
+        <dd class="mt-1 text-(--muted)">{whatIBuilt}</dd>
       </div>
-      <div class="border-l-4 border-stone-300 pl-4 dark:border-zinc-700">
-        <dt
-          class="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-        >
-          Stack
-        </dt>
-        <dd class="mt-1 text-lg text-zinc-800 dark:text-zinc-200">{stack}</dd>
-      </div>
-    </dl>
-    {
-      links.length > 0 && (
-        <div class="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
-          {links.map((link) => {
-            const external = /^https?:\/\//.test(link.href);
-            return (
-              <a
-                href={link.href}
-                class={linkClass[link.style]}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-              >
-                {link.label}
-              </a>
-            );
-          })}
+      {stack && (
+        <div>
+          <dt class="text-sm font-semibold">Stack</dt>
+          <dd class="mt-1 text-(--muted)">{stack}</dd>
         </div>
-      )
-    }
-    {
-      status && (
-        <p class="mt-5 text-sm font-semibold uppercase tracking-widest text-lime-700 dark:text-lime-500">
-          {status}
-        </p>
-      )
-    }
+      )}
+    </dl>
+    {links.length > 0 && (
+      <div class="mt-6 flex flex-wrap gap-3">
+        {links.map((link) => {
+          const external = /^https?:\/\//.test(link.href);
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                "inline-flex min-h-11 items-center rounded-full px-5 py-2 font-semibold transition-colors",
+                linkClass[link.style],
+              ]}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </div>
+    )}
+    {status && (
+      <p class="mt-5 text-sm font-semibold text-(--accent)">{status}</p>
+    )}
   </div>
 </article>

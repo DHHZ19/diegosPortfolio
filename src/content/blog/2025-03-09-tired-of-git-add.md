@@ -1,8 +1,10 @@
 ---
-title: "Tired of 'git add .'? "
-description: Here’s a Faster Way to Stage Your Changes
+title: "Tired of 'git add .'?"
+description: "Stage and commit tracked changes in one step with Git and a couple of Zsh shortcuts."
 pubDate: 03 09 2025
 heroImage: https://www.diegohdev.com/gitlogs.jpg
+topic: "Command line"
+tags: ["Developer tools"]
 ---
 
 Using Git is a big part of every developer's workflow whether they use a GUI or the terminal. Wouldn't making things a little faster make it a little more fun?

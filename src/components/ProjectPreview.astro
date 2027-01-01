@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Arrow from "./Arrow.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const icons: Record<string, string> = {
+  "agent-access-gateway": "M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM9 12l2 2 4-5",
+};
+const folder = "M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z";
+const { project } = Astro.props;
+const { title, summary, whatIBuilt, cover } = project.data;
+---
+
+<a
+  href={`/projects/#${project.id}`}
+  class="surface group block h-full p-5 transition-colors hover:border-(--accent) lg:p-6"
+>
+  <div class="flex items-center gap-3">
+    <span class="grid size-10 place-items-center rounded-xl bg-(--tint) text-(--accent)">
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d={icons[project.id] ?? folder} />
+      </svg>
+    </span>
+    {cover.kind === "gateway" && cover.badge && (
+      <span class="text-xs font-medium text-(--muted)">{cover.badge}</span>
+    )}
+    <span class="ml-auto text-(--muted) group-hover:text-(--link)">
+      <Arrow />
+    </span>
+  </div>
+  <h3 class="mt-4 text-xl/tight font-semibold tracking-tight group-hover:text-(--link)">
+    {title}
+  </h3>
+  <p class="mt-2 text-sm/6 text-pretty text-(--muted)">{summary ?? whatIBuilt}</p>
+</a>

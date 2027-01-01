@@ -16,6 +16,8 @@ const blog = defineCollection({
       .optional()
       .transform((str) => (str ? new Date(str) : undefined)),
     heroImage: z.string().optional(),
+    topic: z.string().optional(),
+    tags: z.array(z.string()).default([]),
   }),
 });
 
@@ -30,9 +32,10 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.string(),
+    summary: z.string().optional(),
     problem: z.string(),
     whatIBuilt: z.string(),
-    stack: z.string(),
+    stack: z.string().optional(),
     status: z.string().optional(),
     order: z.number().int().default(0),
     cover: z.discriminatedUnion("kind", [

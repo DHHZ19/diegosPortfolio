@@ -1,107 +1,100 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import { SITE_TITLE } from "../consts";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/projects/", label: "Projects" },
+];
 ---
 
-<nav aria-label="Primary">
-  <div class="relative flex h-16 items-center justify-between">
-    <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
-      <!-- Mobile menu button-->
-      <button
-        id="mobile-menu-button"
-        type="button"
-        class="relative inline-flex items-center justify-center rounded-md p-2 hover:bg-stone-200 dark:bg-stone-900 hover:text-white focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-white dark:focus:ring-stone-200"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
+<nav
+  class="relative grid min-h-18 sm:min-h-20 grid-cols-[1fr_auto_auto] items-center gap-x-3 sm:grid-cols-[1fr_auto_1fr]"
+  aria-label="Primary"
+>
+  <a
+    href="/"
+    aria-label={`DHZ – ${SITE_TITLE} home`}
+    class="w-fit rounded-sm text-xl font-extrabold tracking-[-0.055em] transition-colors hover:text-(--link)"
+  >
+    DHZ
+  </a>
+  <details id="primary-menu" class="group col-start-3 row-start-1 sm:hidden">
+    <summary class="icon-button list-none [&::-webkit-details-marker]:hidden">
+      <span class="sr-only">Navigation menu</span>
+      <svg
+        class="size-5 group-open:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        aria-hidden="true"
       >
-        <span class="absolute -inset-0.5"></span>
-        <span class="sr-only" id="mobile-menu-label">Open main menu</span>
-        <!--
-              Icon when menu is closed.
-  
-              Menu open: "hidden", Menu closed: "block"
-            -->
-        <svg
-          class="block h-6 w-6 dark:stroke-white"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="black"
-          aria-hidden="true"
-          id="ham"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
-        </svg>
-        <!--
-              Icon when menu is open.
-  
-              Menu open: "block", Menu closed: "hidden"
-            -->
-        <svg
-          class="hidden h-6 w-6 dark:stroke-white"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="black"
-          aria-hidden="true"
-          id="x"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-    <!--Desktop Menu Items -->
-    <div
-      class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-center"
-    >
-      <div class="hidden sm:ml-6 sm:block border border-1 rounded-xl">
-        <div class="flex space-x-4">
-          <HeaderLink href="/">Me</HeaderLink>
-          <HeaderLink href="/blog">Blog</HeaderLink>
-          <HeaderLink href="/projects">Projects</HeaderLink>
-        </div>
-      </div>
-    </div>
-    <div
-      class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0"
-    >
-      <ThemeToggle />
-    </div>
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+      <svg
+        class="hidden size-5 group-open:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </summary>
+    <ul class="surface absolute inset-x-0 top-full z-20 mt-2 grid gap-1 p-2 shadow-lg">
+      {links.map(({ href, label }) => (
+        <li>
+          <HeaderLink href={href}>{label}</HeaderLink>
+        </li>
+      ))}
+    </ul>
+  </details>
+  <ul class="surface hidden items-center gap-1 rounded-full p-1 sm:flex">
+    {links.map(({ href, label }) => (
+      <li>
+        <HeaderLink href={href}>{label}</HeaderLink>
+      </li>
+    ))}
+  </ul>
+  <div class="col-start-2 row-start-1 justify-self-end sm:col-start-3">
+    <ThemeToggle />
   </div>
 </nav>
 
-<!-- Mobile menu, show/hide based on menu state. -->
-<nav class="sm:hidden hidden" id="mobile-menu" aria-label="Mobile">
-  <div class="space-y-1 px-2 pb-3 pt-2">
-    <HeaderLink href="/">Me</HeaderLink>
-    <HeaderLink href="/blog">Blog</HeaderLink>
-    <HeaderLink href="/projects">Projects</HeaderLink>
-  </div>
-</nav>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("#primary-menu");
+  const summary = menu?.querySelector("summary");
 
-<script is:inline>
-  const menuButton = document.querySelector("#mobile-menu-button");
-  const menuItems = document.querySelector("#mobile-menu");
-  const ham = document.querySelector("#ham");
-  const x = document.querySelector("#x");
-  const menuLabel = document.querySelector("#mobile-menu-label");
-
-  menuButton?.addEventListener("click", toggleMenu);
-
-  function toggleMenu() {
-    menuItems?.classList.toggle("hidden");
-    x?.classList.toggle("hidden");
-    ham?.classList.toggle("hidden");
-    const expanded = menuItems
-      ? !menuItems.classList.contains("hidden")
-      : false;
-    menuButton?.setAttribute("aria-expanded", String(expanded));
-    if (menuLabel) {
-      menuLabel.textContent = expanded ? "Close main menu" : "Open main menu";
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      summary?.focus();
     }
-  }
+  });
+  menu?.addEventListener("focusout", (event) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      !menu.contains(event.relatedTarget)
+    ) {
+      menu.open = false;
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      menu?.open &&
+      event.target instanceof Node &&
+      !menu.contains(event.target)
+    ) {
+      menu.open = false;
+    }
+  });
+  window.matchMedia("(min-width: 640px)").addEventListener("change", () => {
+    if (menu) menu.open = false;
+  });
 </script>
