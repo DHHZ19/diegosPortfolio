@@ -15,18 +15,20 @@
     --line: #e5e4ea;
     --panel: #fff;
     --accent: #6941c6;
+    --link: var(--accent);
     --tint: #f0ebfc;
   }
 
   :root.dark {
     color-scheme: dark;
-    --paper: #131316;
+    --paper: #0c0c0f;
     --ink: #f6f5fb;
     --muted: #b3b1be;
     --line: #303037;
-    --panel: #1c1c21;
+    --panel: #17171c;
     --accent: #c2a8ff;
-    --tint: #34294d;
+    --link: var(--color-lime-300);
+    --tint: color-mix(in srgb, var(--link) 12%, var(--panel));
   }
 
   body {
@@ -69,10 +71,14 @@
   }
 
   .accent-link {
-    @apply inline-flex items-center gap-1.5 rounded-sm font-semibold text-(--accent) underline-offset-4 hover:underline;
+    @apply inline-flex items-center gap-1.5 rounded-sm font-semibold text-(--link) underline-offset-4 hover:underline;
+  }
+
+  .intro-link {
+    @apply font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--link) dark:text-(--link) dark:decoration-lime-300/60 dark:hover:decoration-current;
   }
 
   .icon-button {
-    @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--line) bg-(--panel) text-(--muted) shadow-xs transition-colors hover:bg-(--tint) hover:text-(--accent);
+    @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--line) bg-(--panel) text-(--muted) shadow-xs transition-colors hover:bg-(--tint) hover:text-(--link);
   }
 }

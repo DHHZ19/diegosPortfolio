@@ -51,22 +51,9 @@ const experience = [
           {SITE_ROLE}
         </p>
         <p class="mt-4 max-w-lg text-[1.0625rem]/7 text-pretty text-(--muted)">
-          I build interfaces for AI and security products. I love solving
-          problems and getting outdoors. I share what I learn through{" "}
-          <a
-            class="font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--accent)"
-            href="/blog/"
-          >
-            technical articles
-          </a>{" "}
-          and{" "}
-          <a
-            class="font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--accent)"
-            href="/projects/"
-          >
-            projects
-          </a>
-          .
+          I love solving problems and spending time outdoors. Here you’ll find
+          my <a class="intro-link" href="/blog/">writing</a> and the{" "}
+          <a class="intro-link" href="/projects/">projects</a> I’ve been working on.
         </p>
         <nav class="mt-4 text-sm text-(--muted)" aria-label="Social profiles">
           <SocialLinks labelled />
@@ -77,8 +64,33 @@ const experience = [
       </div>
     </section>
 
-    <div class="grid items-start gap-10 border-t border-(--line) pt-9 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-16 lg:pt-12">
-      <section aria-labelledby="latest">
+    <div class="grid gap-10 border-t border-(--line) pt-9 md:grid-cols-[2fr_3fr] lg:gap-16 lg:pt-12">
+      <section aria-labelledby="experience">
+        <h2 id="experience" class="section-title">Experience</h2>
+        <ol class="mt-6">
+          {experience.map(({ company, role }, index) => (
+            <li class="relative flex items-start justify-between gap-2 pb-6 pl-6 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:left-1 not-last:before:h-full not-last:before:border-l not-last:before:border-(--line)">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute top-2 left-0 size-2.25 rounded-full ring-4 ring-(--paper)",
+                  index === 0 ? "bg-lime-500" : "bg-zinc-300 dark:bg-zinc-600",
+                ]}
+              />
+              <div>
+                <h3 class="font-semibold tracking-tight">{company}</h3>
+                <p class="text-sm text-(--muted)">{role}</p>
+              </div>
+              {index === 0 && (
+                <span class="rounded-full bg-lime-100 px-2.5 py-1 text-xs font-medium text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">
+                  Current
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="border-t border-(--line) pt-9 md:border-t-0 md:pt-0" aria-labelledby="latest">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 id="latest" class="section-title">
             Recent writing
@@ -107,11 +119,11 @@ const experience = [
                   )}
                   <div class="flex flex-1 flex-col gap-1.5">
                     <PostMeta post={post} />
-                    <h3 class="text-lg/tight font-semibold tracking-tight text-balance transition-colors group-hover:text-(--accent) sm:text-xl/tight">
+                    <h3 class="text-lg/tight font-semibold tracking-tight text-balance transition-colors group-hover:text-(--link) sm:text-xl/tight">
                       {post.data.title.trim()}
                     </h3>
                   </div>
-                  <div class="hidden text-zinc-400 transition-colors group-hover:text-(--accent) sm:block">
+                  <div class="hidden text-zinc-400 transition-colors group-hover:text-(--link) sm:block">
                     <Arrow />
                   </div>
                 </a>
@@ -119,48 +131,6 @@ const experience = [
             );
           })}
         </ul>
-      </section>
-      <section class="surface p-6" aria-labelledby="experience">
-        <h2
-          id="experience"
-          class="flex items-center gap-2.5 text-xl font-semibold tracking-tight"
-        >
-          <svg
-            class="size-5 text-(--accent)"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="2" y="7" width="20" height="14" rx="3" />
-            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v3" />
-          </svg>
-          Experience
-        </h2>
-        <ol class="mt-5">
-          {experience.map(({ company, role }, index) => (
-            <li class="relative flex items-start justify-between gap-2 pb-4 pl-6 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:left-1 not-last:before:h-full not-last:before:border-l not-last:before:border-(--line)">
-              <span
-                aria-hidden="true"
-                class:list={[
-                  "absolute top-2 left-0 size-2.25 rounded-full ring-4 ring-(--panel)",
-                  index === 0 ? "bg-lime-500" : "bg-zinc-300 dark:bg-zinc-600",
-                ]}
-              />
-              <div>
-                <h3 class="font-semibold tracking-tight">{company}</h3>
-                <p class="text-sm text-(--muted)">{role}</p>
-              </div>
-              {index === 0 && (
-                <span class="rounded-full bg-lime-100 px-2.5 py-1 text-xs font-medium text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">
-                  Current
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
       </section>
     </div>
   </div>

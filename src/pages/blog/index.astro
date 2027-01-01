@@ -9,7 +9,7 @@ const posts = (await getCollection("blog")).sort(
 );
 const topics = [...new Set(posts.flatMap((post) => post.data.topics))].sort();
 const description =
-  "Tutorials and notes on web development, command-line tools, and algorithms.";
+  "Tutorials on AI, web and backend development, plus data structures & algorithms explained, in chronological order.";
 ---
 
 <IndexLayout
@@ -17,17 +17,14 @@ const description =
   description={description}
 >
   <div class="page-shell">
-    <header class="flex flex-wrap items-end justify-between gap-6 py-10 sm:py-14">
-      <div class="max-w-lg">
-        <h1 class="page-title">
-          Blog
-          <span class="text-(--accent)" aria-hidden="true">
-            .
-          </span>
+    <header class="flex flex-col items-center gap-6 pt-10 pb-8 text-center sm:pt-14 sm:pb-10">
+      <div class="max-w-3xl">
+        <h1 class="page-title leading-[1.1] sm:text-4xl md:text-[2.625rem]">
+          Writing on software development, beginner friendly.
         </h1>
-        <p class="page-intro">{description}</p>
+        <p class="page-intro mx-auto max-w-xl">{description}</p>
       </div>
-      <div class="flex max-w-full flex-wrap items-center gap-3 sm:gap-5">
+      <div class="flex max-w-full flex-wrap items-center justify-center gap-3 sm:gap-5">
         <div class="relative max-w-full has-[select[hidden]]:hidden">
           <select
             id="topic-filter"
