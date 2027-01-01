@@ -31,7 +31,7 @@ const media = demoMedia(src);
     >
       <button
         type="button"
-        class="group absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600"
+        class="group absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
         aria-label={`Play demo: ${title}`}
       >
         <img
@@ -47,7 +47,7 @@ const media = demoMedia(src);
           class="absolute inset-0 grid place-items-center"
           aria-hidden="true"
         >
-          <span class="grid h-14 w-14 place-items-center rounded-full bg-lime-400 text-zinc-900 shadow-[0_8px_24px_rgb(0_0_0/0.35)]">
+          <span class="grid h-14 w-14 place-items-center rounded-full bg-(--ink) text-(--paper) shadow-[0_8px_24px_rgb(0_0_0/0.35)]">
             <svg viewBox="0 0 24 24" class="ml-0.5 h-7 w-7 fill-current">
               <path d="M8.5 6.8v10.4L18 12 8.5 6.8z" />
             </svg>

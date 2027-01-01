@@ -27,9 +27,9 @@ const LINKS: ProfileLink[] = [
 const linkClass =
   "flex w-full items-center justify-center rounded-xl border px-6 py-3.5 font-semibold shadow-xs transition-colors";
 const featuredClass =
-  "border-(--accent) bg-(--accent) text-(--panel) hover:opacity-90";
+  "border-(--ink) bg-(--ink) text-(--paper) hover:opacity-90";
 const plainClass =
-  "border-(--line) bg-(--panel) hover:border-(--accent) hover:text-(--accent)";
+  "border-(--line) bg-(--panel) hover:border-(--muted)";
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
@@ -51,7 +51,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         <Image
           src={avatar}
           alt="Portrait of Diego Hernandez"
-          class="mx-auto size-24 rounded-full object-cover ring-2 ring-violet-400/60 ring-offset-4 ring-offset-(--paper)"
+          class="mx-auto size-24 rounded-full object-cover ring-2 ring-(--line) ring-offset-4 ring-offset-(--paper)"
           width={192}
           height={192}
           loading="eager"
@@ -60,11 +60,11 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
         <h1 class="page-title mt-6">
           {SITE_TITLE}
-          <span class="text-(--accent)" aria-hidden="true">
+          <span aria-hidden="true">
             .
           </span>
         </h1>
-        <p class="mt-2 text-xl font-medium dark:text-white">{SITE_ROLE}</p>
+        <p class="mt-2 text-xl font-medium">{SITE_ROLE}</p>
         <p class="mt-2 text-balance text-(--muted)">
           Full Stack Developer at U.S. Bank · AI & security
         </p>

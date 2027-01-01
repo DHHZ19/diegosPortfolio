@@ -16,13 +16,14 @@
     --panel: #fff;
     --accent: #6941c6;
     --link: var(--accent);
+    --underline: #9333ea;
     --tint: #f0ebfc;
   }
 
   :root.dark {
     color-scheme: dark;
     --paper: #0c0c0f;
-    --ink: #f6f5fb;
+    --ink: #fff;
     --muted: #b3b1be;
     --line: #303037;
     --panel: #17171c;
@@ -43,8 +44,8 @@
   }
 
   ::selection {
-    background: #ded1ff;
-    color: #23134f;
+    background: var(--accent);
+    color: var(--paper);
   }
 }
 
@@ -74,10 +75,27 @@
   }
 
   .intro-link {
-    @apply font-semibold text-(--ink) underline decoration-[#9333ea] decoration-2 underline-offset-2 hover:decoration-current dark:text-white;
+    @apply font-semibold text-(--ink) underline decoration-(color:--underline) decoration-2 underline-offset-2 hover:decoration-current;
   }
 
   .icon-button {
     @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--line) bg-(--panel) text-(--muted) shadow-xs transition-colors hover:bg-(--tint) hover:text-(--link);
   }
+}
+
+/* Override the Typography plugin’s default utility colors in both themes. */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--link);
+  --tw-prose-code: var(--ink);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
 }

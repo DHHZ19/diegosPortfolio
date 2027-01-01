@@ -5,8 +5,8 @@ import avatar from "../assets/profilepic.png";
 import Arrow from "../components/Arrow.astro";
 import Landscape from "../components/Landscape.astro";
 import PostMeta from "../components/PostMeta.astro";
-import ProjectPreview from "../components/ProjectPreview.astro";
-import { getProjects } from "../lib/projects";
+// import ProjectPreview from "../components/ProjectPreview.astro";
+// import { getProjects } from "../lib/projects";
 import SocialLinks from "../components/SocialLinks.astro";
 import { SITE_ROLE, SITE_TITLE } from "../consts";
 import { coverFor } from "../lib/covers";
@@ -16,7 +16,7 @@ const recentPosts = (await getCollection("blog"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const projects = (await getProjects()).slice(0, 3);
+// const projects = (await getProjects()).slice(0, 3);
 
 const experience = [
   { company: "U.S. Bank", role: "Full Stack Developer" },
@@ -39,7 +39,7 @@ const experience = [
           alt="Portrait of Diego Hernandez"
           width={192}
           height={192}
-          class="size-19 rounded-full object-cover ring-2 ring-violet-400/60 ring-offset-4 ring-offset-(--paper) sm:size-21"
+          class="size-19 rounded-full object-cover ring-2 ring-(--line) ring-offset-4 ring-offset-(--paper) sm:size-21"
           loading="eager"
         />
         <h1
@@ -51,10 +51,10 @@ const experience = [
             .
           </span>
         </h1>
-        <p class="mt-2 text-xl font-medium tracking-tight dark:text-white">
+        <p class="mt-2 text-xl font-medium tracking-tight">
           {SITE_ROLE}
         </p>
-        <p class="mt-4 max-w-lg text-[1.0625rem]/7 text-pretty text-(--muted) dark:text-zinc-50">
+        <p class="mt-4 max-w-lg text-[1.0625rem]/7 text-pretty text-(--muted) dark:text-(--ink)">
           I love solving problems and spending time outdoors. I share what I
           learn through <a class="intro-link" href="/blog/">technical articles</a>{" "}
           and <a class="intro-link" href="/projects/">projects</a>.
@@ -78,7 +78,7 @@ const experience = [
                 aria-hidden="true"
                 class:list={[
                   "absolute top-2 left-0 size-2.25 rounded-full ring-4 ring-(--paper)",
-                  index === 0 ? "bg-lime-500" : "bg-zinc-300 dark:bg-zinc-600",
+                  index === 0 ? "bg-(--accent)" : "bg-(--muted)/45",
                 ]}
               />
               <div>
@@ -86,7 +86,7 @@ const experience = [
                 <p class="text-sm text-(--muted)">{role}</p>
               </div>
               {index === 0 && (
-                <span class="rounded-full bg-lime-100 px-2.5 py-1 text-xs font-medium text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">
+                <span class="rounded-full bg-(--tint) px-2.5 py-1 text-xs font-medium text-(--accent)">
                   Current
                 </span>
               )}
@@ -127,7 +127,7 @@ const experience = [
                       {post.data.title.trim()}
                     </h3>
                   </div>
-                  <div class="hidden text-zinc-400 transition-colors group-hover:text-(--link) sm:block">
+                  <div class="hidden text-(--muted) transition-colors group-hover:text-(--link) sm:block">
                     <Arrow />
                   </div>
                 </a>
@@ -138,7 +138,8 @@ const experience = [
       </section>
     </div>
 
-    {projects.length > 0 && (
+    {/* Projects preview paused. Restore the imports and query above to show it again.
+    projects.length > 0 && (
       <section
         class="mt-10 border-t border-(--line) pt-9 lg:mt-12 lg:pt-12"
         aria-labelledby="projects"
@@ -155,6 +156,6 @@ const experience = [
           ))}
         </ul>
       </section>
-    )}
+    ) */}
   </div>
 </IndexLayout>

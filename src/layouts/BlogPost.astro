@@ -86,7 +86,7 @@ const relatedPosts = (await getCollection("blog"))
           />
         )}
       </header>
-      <div class="prose prose-zinc dark:prose-invert mt-8 max-w-none text-[1.0625rem]/8 sm:text-lg/8 prose-headings:tracking-tight prose-headings:text-balance prose-a:text-(--link) prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl prose-pre:text-sm">
+      <div class="prose mt-8 max-w-none text-[1.0625rem]/8 sm:text-lg/8 prose-headings:tracking-tight prose-headings:text-balance prose-a:text-(--link) prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl prose-pre:text-sm">
         <slot />
       </div>
       {topics.length > 0 && (
