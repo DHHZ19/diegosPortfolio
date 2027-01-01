@@ -18,6 +18,20 @@ const rssURL = new URL("/rss.xml", Astro.site);
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+  (() => {
+    let theme;
+    try {
+      theme = localStorage.getItem("theme");
+    } catch {
+      // Fall back to the system preference when storage is unavailable.
+    }
+    const dark = theme
+      ? theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  })();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link
   rel="icon"

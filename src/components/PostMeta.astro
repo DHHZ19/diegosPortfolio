@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const words = post.body?.trim().split(/\s+/).length ?? 0;
+const minutes = Math.max(1, Math.ceil(words / 220));
+---
+
+<span class="inline-flex flex-wrap items-center gap-x-2 text-sm text-(--muted)">
+  <FormattedDate date={post.data.pubDate} />
+  <span aria-hidden="true">·</span>
+  {minutes} min read
+</span>

@@ -1,61 +1,167 @@
 ---
-import MySiteLayout from "../layouts/IndexLayout.astro";
 import { Image } from "astro:assets";
-import { SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from "../consts";
-import SocialLinks from "../components/SocialLinks.astro";
+import { getCollection } from "astro:content";
 import avatar from "../assets/profilepic.png";
+import Arrow from "../components/Arrow.astro";
+import Landscape from "../components/Landscape.astro";
+import PostMeta from "../components/PostMeta.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { SITE_ROLE, SITE_TITLE } from "../consts";
+import { coverFor } from "../lib/covers";
+import IndexLayout from "../layouts/IndexLayout.astro";
+
+const recentPosts = (await getCollection("blog"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const experience = [
+  { company: "U.S. Bank", role: "Full Stack Developer" },
+  { company: "Impel AI", role: "Developer" },
+  { company: "NCXT", role: "Web Developer" },
+  { company: "100Devs", role: "Software Engineer" },
+  { company: "Freelance", role: "Developer" },
+];
 ---
 
-<MySiteLayout
-  title={`${SITE_TITLE} | ${SITE_ROLE}`}
-  description={SITE_DESCRIPTION}
->
-  <section class="mx-auto w-full max-w-3xl px-5 pb-2 pt-8 lg:px-12">
-    <div class="flex items-start gap-4">
-      <Image
-        src={avatar}
-        alt="Portrait of Diego Hernandez"
-        width={192}
-        height={192}
-        class="h-16 w-16 shrink-0 rounded-full border-2 border-purple-600 object-cover sm:h-24 sm:w-24"
-        loading="eager"
-        decoding="async"
-      />
-      <div class="min-w-0">
+<IndexLayout>
+  <div class="page-shell">
+    <section
+      class="relative grid items-center gap-6 py-10 sm:py-14 md:grid-cols-[1.2fr_1fr] lg:py-16"
+      aria-labelledby="intro"
+    >
+      <div>
+        <Image
+          src={avatar}
+          alt="Portrait of Diego Hernandez"
+          width={192}
+          height={192}
+          class="size-19 rounded-full object-cover ring-2 ring-violet-400/60 ring-offset-4 ring-offset-(--paper) sm:size-21"
+          loading="eager"
+        />
         <h1
-          class="text-3xl font-bold tracking-tight md:text-[2.375rem] md:leading-tight"
+          id="intro"
+          class="page-title mt-6 sm:text-[3.25rem] md:text-[2.65rem] lg:text-[3.5rem]"
         >
-          {SITE_TITLE}, {SITE_ROLE}
+          {SITE_TITLE}
+          <span aria-hidden="true" class="text-(--accent)">
+            .
+          </span>
         </h1>
-        <p class="mt-4 max-w-xl text-lg tracking-tight">
-          Loves problem solving, always seeking new challenges, outdoors
-          enjoyer. I share my development journey through <a
-            class="font-semibold underline decoration-purple-600 hover:[text-shadow:0_0_5px_#ffffff]"
-            href="https://www.diegohdev.com/blog/">technical articles</a
-          > and <a
-            class="font-semibold underline decoration-purple-600 hover:[text-shadow:0_0_5px_#ffffff]"
-            href="/projects/">projects</a
-          >.
+        <p class="mt-2 text-xl font-medium tracking-tight text-(--accent)">
+          {SITE_ROLE}
         </p>
+        <p class="mt-4 max-w-lg text-[1.0625rem]/7 text-pretty text-(--muted)">
+          I build interfaces for AI and security products. I love solving
+          problems and getting outdoors. I share what I learn through{" "}
+          <a
+            class="font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--accent)"
+            href="/blog/"
+          >
+            technical articles
+          </a>{" "}
+          and{" "}
+          <a
+            class="font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--accent)"
+            href="/projects/"
+          >
+            projects
+          </a>
+          .
+        </p>
+        <nav class="mt-4 text-sm text-(--muted)" aria-label="Social profiles">
+          <SocialLinks labelled />
+        </nav>
       </div>
+      <div class="absolute top-6 right-0 w-36 sm:top-0 sm:w-48 md:static md:w-full">
+        <Landscape />
+      </div>
+    </section>
+
+    <div class="grid items-start gap-10 border-t border-(--line) pt-9 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_20rem] lg:gap-16 lg:pt-12">
+      <section aria-labelledby="latest">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="latest" class="section-title">
+            Recent writing
+          </h2>
+          <a href="/blog/" class="accent-link text-sm">
+            All posts <Arrow />
+          </a>
+        </div>
+        <ul class="mt-2 divide-y divide-(--line)">
+          {recentPosts.map((post) => {
+            const cover = coverFor(post.data.heroImage);
+            return (
+              <li>
+                <a
+                  href={`/blog/${post.id}/`}
+                  class="group flex items-center gap-4 rounded-sm py-5 sm:gap-5"
+                >
+                  {cover && (
+                    <Image
+                      src={cover}
+                      width={240}
+                      height={160}
+                      alt=""
+                      class="h-16 w-21 shrink-0 rounded-xl object-cover sm:h-20 sm:w-30"
+                    />
+                  )}
+                  <div class="flex flex-1 flex-col gap-1.5">
+                    <PostMeta post={post} />
+                    <h3 class="text-lg/tight font-semibold tracking-tight text-balance transition-colors group-hover:text-(--accent) sm:text-xl/tight">
+                      {post.data.title.trim()}
+                    </h3>
+                  </div>
+                  <div class="hidden text-zinc-400 transition-colors group-hover:text-(--accent) sm:block">
+                    <Arrow />
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section class="surface p-6" aria-labelledby="experience">
+        <h2
+          id="experience"
+          class="flex items-center gap-2.5 text-xl font-semibold tracking-tight"
+        >
+          <svg
+            class="size-5 text-(--accent)"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="7" width="20" height="14" rx="3" />
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v3" />
+          </svg>
+          Experience
+        </h2>
+        <ol class="mt-5">
+          {experience.map(({ company, role }, index) => (
+            <li class="relative flex items-start justify-between gap-2 pb-4 pl-6 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:left-1 not-last:before:h-full not-last:before:border-l not-last:before:border-(--line)">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute top-2 left-0 size-2.25 rounded-full ring-4 ring-(--panel)",
+                  index === 0 ? "bg-lime-500" : "bg-zinc-300 dark:bg-zinc-600",
+                ]}
+              />
+              <div>
+                <h3 class="font-semibold tracking-tight">{company}</h3>
+                <p class="text-sm text-(--muted)">{role}</p>
+              </div>
+              {index === 0 && (
+                <span class="rounded-full bg-lime-100 px-2.5 py-1 text-xs font-medium text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">
+                  Current
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
-    <nav class="mt-8" aria-label="Social profiles">
-      <SocialLinks labelled />
-    </nav>
-  </section>
-  <section class="mx-auto mt-12 w-full max-w-3xl px-5 lg:px-12">
-    <h2 class="text-2xl/snug font-bold">Currently</h2>
-    <ul class="mt-2.5 space-y-2.5 text-lg">
-      <li>Full Stack Dev at U.S. Bank</li>
-    </ul>
-  </section>
-  <section class="mx-auto mt-10 w-full max-w-3xl px-5 pb-4 lg:px-12">
-    <h2 class="text-2xl/snug font-bold">Previously</h2>
-    <ul class="mt-2.5 space-y-2.5 text-lg">
-      <li>Developer at Impel AI</li>
-      <li>Web Developer at NCXT</li>
-      <li>Software Engineer at 100Devs</li>
-      <li>Freelance Dev</li>
-    </ul>
-  </section>
-</MySiteLayout>
+  </div>
+</IndexLayout>

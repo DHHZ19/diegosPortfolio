@@ -4,19 +4,13 @@ import { SITE_ROLE, SITE_TITLE } from "../consts";
 ---
 
 <MySiteLayout title={`Page not found | ${SITE_TITLE} | ${SITE_ROLE}`}>
-  <div class="flex">
-    <div class="w-full max-w-[320px] sm:max-w-[620px] mx-auto self-center">
-      <h1 class="text-4xl">Diego's Blog</h1>
-      <p class="text-3xl text-white/6 mt-4">
-        <span class="text-6xl">404</span> Whoops this page doesn't exist
-      </p>
-      <button class="mt-4 bg-blue px-2 py-4 rounded-lg text-3xl">
-        <a
-          href="/"
-          class="text-lime-600 underline hover:[text-shadow:0_0_5px_#16a34a]"
-          >Go to Home Page</a
-        >
-      </button>
-    </div>
-  </div>
+  <section class="page-shell py-12 sm:py-16">
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-intro">
+      This page may have moved or the address may be incorrect.
+    </p>
+    <a href="/" class="accent-link mt-6">
+      <span aria-hidden="true">←</span> Back to home
+    </a>
+  </section>
 </MySiteLayout>

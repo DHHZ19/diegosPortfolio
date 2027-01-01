@@ -1,170 +1,182 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import avatar from "../assets/profilepic.png";
+import Arrow from "../components/Arrow.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import Header from "../components/Header.astro";
+import PostCard from "../components/PostCard.astro";
+import PostMeta from "../components/PostMeta.astro";
+import IndexLayout from "./IndexLayout.astro";
 import { SITE_ROLE, SITE_TITLE } from "../consts";
 import { coverFor } from "../lib/covers";
 
-type Props = CollectionEntry<"blog">["data"];
+interface Props {
+  post: CollectionEntry<"blog">;
+}
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
-);
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { post } = Astro.props;
+const { title, description, updatedDate, heroImage, topics } = post.data;
 const hero = coverFor(heroImage);
-const pageTitle = `${title} | ${SITE_TITLE} | ${SITE_ROLE}`;
-const otherPosts = posts.filter((post) => post.data.title !== title);
+const pageTitle = `${title.trim()} | ${SITE_TITLE} | ${SITE_ROLE}`;
+
+// Prefer the most shared topics, then the main subject, then newer posts.
+const relatedPosts = (await getCollection("blog"))
+  .filter((candidate) => candidate.id !== post.id)
+  .map((candidate) => {
+    const shared = topics.filter((topic) =>
+      candidate.data.topics.includes(topic),
+    );
+    return {
+      candidate,
+      topic: shared[0],
+      score:
+        shared.length * 2 +
+        Number(shared.length > 0 && shared[0] === topics[0]),
+    };
+  })
+  .sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.candidate.data.pubDate.valueOf() - a.candidate.data.pubDate.valueOf(),
+  )
+  .slice(0, 2);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={pageTitle} description={description} type="article" />
-    <meta name="author" content="Diego Hernandez" />
-    <style>
-      hr {
-        border-top: 1px solid #ddd;
-        margin: 1rem 0;
-      }
-      .last-updated-on {
-        font-style: italic;
-      }
-      /* :global because this class lands on Astro's Image output. */
-      :global(.blog-hero) {
-        display: block;
-        width: 100%;
-        max-width: 65ch;
-        height: auto;
-      }
-    </style>
-  </head>
+<IndexLayout title={pageTitle} description={description} type="article">
+  <meta slot="head" name="author" content={SITE_TITLE} />
 
-  <script>
-    const copyButtonLabel = "Copy Code";
-
-    let blocks = document.querySelectorAll("pre");
-
-    blocks.forEach((block) => {
-      block.classList.add("relative");
-      if (navigator.clipboard) {
-        let button = document.createElement("button");
-        button.classList.add(
-          "copy-button",
-          "block",
-          "absolute",
-          "top-0",
-          "right-0",
-          "py-2",
-          "px-4",
-        );
-        button.type = "button";
-        button.innerText = copyButtonLabel;
-        block.appendChild(button);
-
-        button.addEventListener("click", async () => {
-          await copyCode(block, button);
-        });
-      }
-    });
-
-    async function copyCode(block, button) {
-      let code = block.querySelector("code");
-      let text = code.innerText;
-
-      await navigator.clipboard.writeText(text);
-
-      button.innerText = "Code Copied!";
-      button.classList.add("text-md", "text-green-300");
-
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-        button.classList.remove("text-md", "text-green-300");
-      }, 800);
-    }
-  </script>
-  <body
-    class="min-h-screen bg-[#f5f5f5] text-base dark:bg-[color:var(--darkmode-color)] dark:text-white"
-  >
-    <Header />
-    <main class="mx-auto flex w-full max-w-3xl flex-col px-5">
-      <article>
-        {
-          hero && (
-            <Image
-              src={hero}
-              width={hero.width}
-              height={hero.height}
-              alt=""
-              loading="eager"
-              decoding="async"
-              class="blog-hero mt-6"
-            />
-          )
-        }
-        <h1 class="mt-6 text-3xl font-bold tracking-tight md:text-4xl">
-          {title}
-        </h1>
-        <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-          <FormattedDate date={pubDate} />
-        </p>
-        {
-          updatedDate && (
-            <p class="last-updated-on text-sm text-neutral-700 dark:text-neutral-300">
-              Last updated on <FormattedDate date={updatedDate} />
-            </p>
-          )
-        }
-        <hr />
-        <div class="prose dark:prose-invert max-w-none text-lg">
-          <slot />
+  <div class="page-shell pt-8 sm:pt-12">
+    <article class="mx-auto max-w-[43rem]">
+      <header>
+        <a href="/blog/" class="accent-link text-sm">
+          <Arrow back />
+          All posts
+        </a>
+        <h1 class="page-title mt-6 leading-[1.1]">{title.trim()}</h1>
+        <p class="page-intro">{description}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <Image
+            src={avatar}
+            alt=""
+            width={80}
+            height={80}
+            class="size-10 rounded-full"
+          />
+          <div class="flex flex-col gap-x-3 sm:flex-row sm:items-center">
+            <a class="font-semibold hover:text-(--accent)" href="/">
+              {SITE_TITLE}
+            </a>
+            <PostMeta post={post} />
+          </div>
+          {updatedDate && (
+            <span class="text-(--muted)">
+              Updated <FormattedDate date={updatedDate} />
+            </span>
+          )}
         </div>
-      </article>
+        {hero && (
+          <Image
+            src={hero}
+            widths={[480, 768, 1200].filter((width) => width <= hero.width)}
+            sizes="(min-width: 768px) 688px, calc(100vw - 2.5rem)"
+            alt=""
+            loading="eager"
+            decoding="async"
+            class="mt-8 aspect-video w-full rounded-2xl object-cover"
+          />
+        )}
+      </header>
+      <div class="prose prose-zinc dark:prose-invert mt-8 max-w-none text-[1.0625rem]/8 sm:text-lg/8 prose-headings:tracking-tight prose-headings:text-balance prose-a:text-(--accent) prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl prose-pre:text-sm">
+        <slot />
+      </div>
+      {topics.length > 0 && (
+        <ul aria-label="Browse by topic" class="mt-10 flex flex-wrap gap-2">
+          {topics.map((topic) => (
+            <li>
+              <a
+                href={`/blog/?topic=${encodeURIComponent(topic)}`}
+                class="inline-block rounded-full bg-(--tint) px-3 py-2 text-sm font-medium text-(--accent) hover:underline"
+              >
+                {topic}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+
+    {relatedPosts.length > 0 && (
       <section
-        class="mx-auto w-full pb-4 pt-12"
-        aria-labelledby="other-posts-heading"
+        class="mx-auto mt-14 max-w-3xl border-t border-(--line) pt-8"
+        aria-labelledby="related-posts"
       >
-        <h2
-          id="other-posts-heading"
-          class="text-center text-[1.375rem] font-bold"
-        >
-          Other posts
-        </h2>
-        <ul
-          class="mx-auto mt-6 flex w-full list-none flex-col items-center gap-4 p-0"
-        >
-          {
-            otherPosts.map((post) => {
-              const cover = coverFor(post.data.heroImage);
-              return (
-                <li class="w-full rounded-2xl border-2 border-zinc-300 p-4 dark:border-zinc-700">
-                  <a href={`/blog/${post.id}/`} class="block">
-                    {cover && (
-                      <Image
-                        src={cover}
-                        alt=""
-                        width={cover.width}
-                        height={cover.height}
-                        class="h-auto w-full rounded-2xl"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                    <span class="mt-3 block text-xl font-semibold">
-                      {post.data.title}
-                    </span>
-                  </a>
-                  <p class="mt-2 text-base">{post.data.description}</p>
-                </li>
-              );
-            })
-          }
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="related-posts" class="section-title">
+            Keep reading
+          </h2>
+          <a href="/blog/" class="accent-link text-sm">
+            All posts <Arrow />
+          </a>
+        </div>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+          {relatedPosts.map(({ candidate, topic }) => (
+            <li>
+              <PostCard post={candidate} topic={topic} related />
+            </li>
+          ))}
         </ul>
       </section>
-    </main>
-    <Footer />
-  </body>
-</html>
+    )}
+  </div>
+</IndexLayout>
+
+<style>
+  .prose :global(iframe) {
+    max-width: 100%;
+    border-radius: 0.75rem;
+  }
+
+  .prose :global(img) {
+    float: none;
+    margin-inline: auto;
+  }
+
+  .prose :global(pre:has(+ button)) {
+    margin: 0;
+    padding-top: 3rem;
+  }
+</style>
+
+<script>
+  if (navigator.clipboard) {
+    document.querySelectorAll<HTMLElement>(".prose pre").forEach((block) => {
+      const code = block.querySelector("code");
+      if (!code) return;
+      // Keep the control fixed to the frame while long lines scroll underneath.
+      const frame = document.createElement("div");
+      frame.className = "relative my-6";
+      block.before(frame);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className =
+        "absolute top-2 right-2 cursor-pointer rounded-md bg-white/10 px-3 py-1 text-xs font-medium text-white hover:bg-white/20";
+      button.textContent = "Copy code";
+      button.setAttribute("aria-live", "polite");
+      frame.append(block, button);
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          button.textContent = "Copied!";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        setTimeout(() => {
+          button.textContent = "Copy code";
+          button.disabled = false;
+        }, 1500);
+      });
+    });
+  }
+</script>

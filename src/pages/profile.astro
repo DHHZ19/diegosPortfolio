@@ -20,15 +20,16 @@ const LINKS: ProfileLink[] = [
   { title: "GitHub", href: "https://github.com/DHHZ19" },
   { title: "X", href: "https://twitter.com/DiegoCode_" },
   { title: "Blog", href: "/blog/" },
+  { title: "Projects", href: "/projects/" },
   { title: "Bluesky", href: "https://bsky.app/profile/diegohdev.com" },
 ];
 
 const linkClass =
-  "flex w-full items-center justify-center rounded-lg border px-6 py-4 text-center text-lg font-semibold shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600";
+  "flex w-full items-center justify-center rounded-xl border px-6 py-3.5 font-semibold shadow-xs transition-colors";
 const featuredClass =
-  "border-purple-600 bg-purple-600 text-white hover:border-purple-700 hover:bg-purple-700";
+  "border-(--accent) bg-(--accent) text-(--panel) hover:opacity-90";
 const plainClass =
-  "border-stone-300 bg-white text-zinc-900 hover:border-purple-600 hover:bg-purple-600 hover:text-white dark:border-stone-600 dark:bg-stone-800 dark:text-stone-50 dark:hover:border-purple-600 dark:hover:bg-purple-600 dark:hover:text-white";
+  "border-(--line) bg-(--panel) hover:border-(--accent) hover:text-(--accent)";
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
@@ -41,9 +42,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       description={SITE_DESCRIPTION}
     />
   </head>
-  <body
-    class="relative flex min-h-screen w-full flex-col bg-[#f5f5f5] text-base dark:bg-[color:var(--darkmode-color)] dark:text-white"
-  >
+  <body class="relative flex min-h-screen flex-col">
     <div class="absolute top-3 right-3 z-10 sm:top-4 sm:right-6">
       <ThemeToggle />
     </div>
@@ -52,59 +51,51 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         <Image
           src={avatar}
           alt="Portrait of Diego Hernandez"
-          class="mx-auto h-24 w-24 rounded-full border-2 border-purple-600 object-cover"
+          class="mx-auto size-24 rounded-full object-cover ring-2 ring-violet-400/60 ring-offset-4 ring-offset-(--paper)"
           width={192}
           height={192}
           loading="eager"
           decoding="async"
         />
 
-        <p
-          class="mt-6 text-sm font-semibold tracking-[0.2em] text-lime-700 uppercase dark:text-lime-500"
-        >
-          {SITE_ROLE}
-        </p>
-        <h1
-          class="mt-2 text-4xl font-extrabold tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100"
-        >
+        <h1 class="page-title mt-6">
           {SITE_TITLE}
+          <span class="text-(--accent)" aria-hidden="true">
+            .
+          </span>
         </h1>
-        <p
-          class="mx-auto mt-4 max-w-lg text-lg text-balance text-zinc-600 dark:text-zinc-300"
-        >
-          {SITE_ROLE} · AI & security · Full Stack Dev at U.S. Bank
+        <p class="mt-2 text-xl font-medium text-(--accent)">{SITE_ROLE}</p>
+        <p class="mt-2 text-balance text-(--muted)">
+          Full Stack Developer at U.S. Bank · AI & security
         </p>
 
         <nav class="mx-auto mt-8 w-full max-w-sm" aria-label="Profile links">
           <ul class="flex flex-col gap-3">
-            {
-              LINKS.map((link) => {
-                const external = isExternal(link.href);
-                return (
-                  <li>
-                    <a
-                      class:list={[
-                        linkClass,
-                        link.featured ? featuredClass : plainClass,
-                      ]}
-                      href={link.href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                    >
-                      {link.title}
-                      {external && (
-                        <span class="sr-only"> (opens in new tab)</span>
-                      )}
-                    </a>
-                  </li>
-                );
-              })
-            }
+            {LINKS.map((link) => {
+              const external = isExternal(link.href);
+              return (
+                <li>
+                  <a
+                    class:list={[
+                      linkClass,
+                      link.featured ? featuredClass : plainClass,
+                    ]}
+                    href={link.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {link.title}
+                    {external && (
+                      <span class="sr-only"> (opens in new tab)</span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
-        <p class="mt-10 text-sm text-zinc-600 dark:text-zinc-400">
-          &copy; {year}
-          {SITE_TITLE}
+        <p class="mt-10 text-sm text-(--muted)">
+          &copy; {year} {SITE_TITLE}
         </p>
       </div>
     </main>

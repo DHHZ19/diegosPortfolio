@@ -1,14 +1,16 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
 
-const today = new Date();
+const year = new Date().getFullYear();
 ---
 
-<footer class="relative mt-32 px-5 py-9">
-  <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-    <nav aria-label="Social profiles">
-      <SocialLinks />
-    </nav>
-    <p>&copy; {today.getFullYear()} Diego Hernandez</p>
+<footer class="mt-16 sm:mt-24">
+  <div class="page-shell">
+    <div class="flex flex-col items-center justify-between gap-3 border-t border-(--line) py-6 text-sm text-(--muted) sm:flex-row">
+      <p>&copy; {year} Diego Hernandez</p>
+      <nav aria-label="Footer social profiles">
+        <SocialLinks />
+      </nav>
+    </div>
   </div>
 </footer>

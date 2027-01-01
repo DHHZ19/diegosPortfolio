@@ -1,8 +1,9 @@
 ---
-title: "What are Hash Tables?"
-description: "hash tables explained in Javascript"
+title: "What are hash tables?"
+description: "Explore how a hash function turns keys into fast lookups with a JavaScript example."
 pubDate: "11 14 2023"
 heroImage: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/p6ac4ss5vVM/upload/935352980792dfadaab55f17e6cc8d11.jpeg?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp
+topics: ["Data structures & algorithms", "JavaScript"]
 ---
 
 Otherwise known as hash map, hash, and dictionary.

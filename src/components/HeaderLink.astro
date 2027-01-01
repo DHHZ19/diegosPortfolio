@@ -1,35 +1,35 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+interface Props {
+  href: string;
+}
 
-type Props = HTMLAttributes<"a">;
-
-const { href, class: className, ...props } = Astro.props;
-
-const { pathname } = Astro.url;
-const isActive = href === pathname || href === pathname.replace(/\/$/, "");
+const { href } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") + "/";
+const current = path === href;
+const active = current || (href !== "/" && path.startsWith(href));
 ---
 
 <a
   href={href}
-  class:list={[className, { active: isActive }]}
-  {...props}
-  class="block rounded-md px-3 py-2 font-2xl cursor-pointer"
+  aria-current={current ? "page" : active ? "location" : undefined}
+  class:list={[
+    "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors sm:rounded-full sm:py-2",
+    active
+      ? "bg-(--tint) text-(--accent)"
+      : "text-(--muted) hover:bg-(--paper) hover:text-(--ink)",
+  ]}
 >
   <slot />
+  <svg
+    class="size-4 sm:hidden"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m8 5 5 5-5 5" />
+  </svg>
 </a>
-<style>
-  a.active {
-    font-weight: bolder;
-    color: #4d7c0f;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    border-spacing: 0.5rem;
-  }
-  a:hover {
-    color: #4d7c0f;
-  }
-  :global(html.dark) a.active,
-  :global(html.dark) a:hover {
-    color: #65a30d;
-  }
-</style>

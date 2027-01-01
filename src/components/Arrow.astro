@@ -1,0 +1,18 @@
+---
+interface Props {
+  back?: boolean;
+}
+---
+
+<svg
+  class:list={["size-4 shrink-0", Astro.props.back && "rotate-180"]}
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M3 10h14m-6-6 6 6-6 6" />
+</svg>

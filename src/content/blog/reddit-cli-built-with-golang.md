@@ -1,8 +1,9 @@
 ---
-title: Reddit CLI Built With Golang
-description: A step by step guide
+title: Building a Reddit CLI with Go
+description: "Fetch posts from the Reddit API and open them in your browser from the terminal."
 pubDate: 3 19 2024
 heroImage: https://www.diegohdev.com/golang.png
+topics: ["Command line", "APIs"]
 ---
 
 **Overview:** You will learn how to get json data from the reddit api and open the Reddit post in your default web browser.

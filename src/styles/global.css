@@ -1,59 +1,78 @@
 @import "tailwindcss";
-@import "./v3-theme.css";
+@import "@fontsource-variable/geist";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tailwind v3 preflight set the default border color to gray-200. */
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Keep these in @layer base so Tailwind utilities, including dark:, can override them.
-   Unlayered rules beat layered utilities regardless of specificity. */
 @layer base {
+  :root {
+    --paper: #fbfbfc;
+    --ink: #1c1b24;
+    --muted: #605f6c;
+    --line: #e5e4ea;
+    --panel: #fff;
+    --accent: #6941c6;
+    --tint: #f0ebfc;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --paper: #131316;
+    --ink: #f6f5fb;
+    --muted: #b3b1be;
+    --line: #303037;
+    --panel: #1c1c21;
+    --accent: #c2a8ff;
+    --tint: #34294d;
+  }
+
   body {
-    max-width: 100vw;
-    background-color: #f5f5f5;
-    word-wrap: break-word;
+    background: var(--paper);
+    color: var(--ink);
     overflow-wrap: break-word;
-    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #ded1ff;
+    color: #23134f;
   }
 }
 
-:root {
-  --darkmode-color: #131415;
-}
-.shadow-7-0-7-2 {
-  box-shadow: 7px 7px 0 2px black;
-}
-
-.button-press-in:hover {
-  text-decoration: none;
-  transform: translate(2px, 10%);
-  box-shadow: 6px 6px 0 0 black;
-}
-
-.card--techstack {
-  align-items: center;
-}
-
-.prose :where(a):hover {
-  text-shadow: 0 0 5px #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .shadow-7-0-7-2 {
-    box-shadow: 7px 7px 0 2px purple;
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
-  .button-press-in:hover {
-    text-decoration: none;
-    transform: translate(2px, 10%);
-    box-shadow: 6px 6px 0 0 purple;
+
+  .page-title {
+    @apply text-4xl font-bold tracking-[-0.045em] text-balance sm:text-5xl;
+  }
+
+  .page-intro {
+    @apply mt-3 max-w-2xl text-lg/relaxed text-pretty text-(--muted);
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-[-0.035em];
+  }
+
+  .surface {
+    @apply rounded-2xl border border-(--line) bg-(--panel) shadow-xs;
+  }
+
+  .accent-link {
+    @apply inline-flex items-center gap-1.5 rounded-sm font-semibold text-(--accent) underline-offset-4 hover:underline;
+  }
+
+  .icon-button {
+    @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--line) bg-(--panel) text-(--muted) shadow-xs transition-colors hover:bg-(--tint) hover:text-(--accent);
   }
 }
