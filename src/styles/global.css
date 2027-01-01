@@ -27,8 +27,7 @@
     --line: #303037;
     --panel: #17171c;
     --accent: #c2a8ff;
-    --link: var(--color-lime-300);
-    --tint: color-mix(in srgb, var(--link) 12%, var(--panel));
+    --tint: #34294d;
   }
 
   body {
@@ -75,7 +74,7 @@
   }
 
   .intro-link {
-    @apply font-medium text-(--ink) underline decoration-violet-400 underline-offset-4 hover:text-(--link) dark:text-(--link) dark:decoration-lime-300/60 dark:hover:decoration-current;
+    @apply font-medium text-(--link) underline decoration-current/60 underline-offset-4 hover:decoration-current;
   }
 
   .icon-button {
