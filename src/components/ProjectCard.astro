@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getEntry, type CollectionEntry } from "astro:content";
-import { coverFor } from "../lib/covers";
+import type { CollectionEntry } from "astro:content";
 import { projectImage } from "../lib/project-images";
 import DemoHero from "./DemoHero.astro";
 import GatewayCover from "./GatewayCover.astro";
@@ -18,20 +17,8 @@ const { title, category, problem, whatIBuilt, stack, status, cover, links } =
 const demo = project.data.demoVideo;
 const demoReady = Boolean(demo && demoMedia(demo.src));
 const headingId = `${project.id}-title`;
-const article = cover.kind === "article" ? await getEntry(cover.post) : undefined;
-const image =
-  cover.kind === "image"
-    ? projectImage(cover.src)
-    : coverFor(article?.data.heroImage);
+const image = cover.kind === "image" ? projectImage(cover.src) : undefined;
 const hasMedia = demoReady || cover.kind === "gateway" || Boolean(image);
-const actions = [...links];
-if (article) {
-  actions.unshift({
-    href: `/blog/${article.id}/`,
-    label: "Read tutorial",
-    style: "solid",
-  });
-}
 
 if (cover.kind === "image" && !image) {
   throw new Error(
@@ -73,7 +60,7 @@ const linkClass = {
     image && (
       <Image
         src={image}
-        alt={cover.kind === "image" ? cover.alt : ""}
+        alt={cover.alt}
         width={1280}
         height={720}
         class="aspect-video w-full min-w-0 rounded-2xl object-cover object-top ring-1 ring-(--line)"
@@ -106,9 +93,9 @@ const linkClass = {
         </div>
       )}
     </dl>
-    {actions.length > 0 && (
+    {links.length > 0 && (
       <div class="mt-6 flex flex-wrap gap-3">
-        {actions.map((link) => {
+        {links.map((link) => {
           const external = /^https?:\/\//.test(link.href);
           return (
             <a
